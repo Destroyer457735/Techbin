@@ -9,6 +9,11 @@ add_library(Techbin SHARED
     techbin.h techbinConverters.h techbinConverters.cpp
 )
 
+set_target_properties(Techbin PROPERTIES
+    LIBRARY_OUTPUT_DIRECTORY "${APP_OUTPUT_DIR}"
+    RUNTIME_OUTPUT_DIRECTORY "${APP_OUTPUT_DIR}"
+)
+
 target_include_directories(Techbin PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}
 )
