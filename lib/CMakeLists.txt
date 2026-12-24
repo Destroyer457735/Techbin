@@ -6,10 +6,10 @@ set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(Techbin SHARED
-    techbin.h techbinConstants.h techbinConverters.h techbinGenericTypes.h
-    techbinHelpers.h techbinIncludes.h
+    src/techbin.h src/techbinConstants.h src/techbinConverters.h src/techbinGenericTypes.h
+    src/techbinHelpers.h src/techbinIncludes.h
 
-    techbin.cpp techbinConverters.cpp techbinHelpers.cpp
+    src/techbin.cpp src/techbinConverters.cpp src/techbinHelpers.cpp
 )
 
 set_target_properties(Techbin PROPERTIES
@@ -18,5 +18,5 @@ set_target_properties(Techbin PROPERTIES
 )
 
 target_include_directories(Techbin PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/
 )

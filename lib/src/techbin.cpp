@@ -181,14 +181,14 @@ void TechBinDatabase::WriteToPartition(vector<uint8_t> header, uint8_t *data, ui
     int partindex;
     if (partit != partitions.end())
         partindex = distance(partitions.begin(), partit);
-    else 
+    else
         throw runtime_error("Couldn't find partition with header.");
     //
 
     uint64_t rva = partitions[partindex].rva;
     uint64_t relative = partitions[partindex].padd;
     dataStream->seekp(rva+relative);
-    cout << "Writing: " << dataStream->tellp() << "\n";
+    // cout << "Writing: " << dataStream->tellp() << "\n";
     dataStream->write(reinterpret_cast<char*>(data),size);
     partitions[partindex].padd += size;
 }
@@ -209,7 +209,7 @@ void TechBinDatabase::ReadFromPartition(vector<uint8_t> header, uint8_t *data, u
     uint64_t rva = partitions[partindex].rva;
     uint64_t relative = partitions[partindex].gadd;
     dataStream->seekg(rva+relative);
-    cout << "Reading: " << dataStream->tellg() << "\n";
+    // cout << "Reading: " << dataStream->tellg() << "\n";
     dataStream->read(reinterpret_cast<char*>(data),size);
     partitions[partindex].gadd += size;
 }
